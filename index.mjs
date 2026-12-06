@@ -34,4 +34,28 @@ program
     })
 })
 
+program
+.command('count_se')
+   //<> if the option is necessary and [] if it is optional
+.argument('<file>', 'specify the filepath')
+.action((file) => {
+    const content = fs.readFile(file, 'utf-8', (err, data) => {
+        if(err)
+            console.log(err);
+        else{
+            //trim() is used to remove leading and trailing whitespaces, split() is used to create an array with all the words separately 
+            // as elements of the array and then it returns the array as o/p... filter() is used to check whether the file is empty or not 
+            // if yes, we return an empty string
+            // let words = 0;
+            // for(let i = 0; i < data.length; i++){
+            //     if(data[i] === " ")
+            //         words++;
+            // }
+            // console.log("the data has" + (words + 1) + "words");
+            let sentences = data.trim().split(/\n/).filter(Boolean);
+            console.log(`the data has ${sentences.length} sentences`);
+        }
+    })
+})
+
 program.parse();
